@@ -2,7 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { productDatabase } from './data';
 import Chatbot from './Chatbot';
+<<<<<<< HEAD
 import NavSearchToggle from './NavSearchToggle';
+=======
+>>>>>>> 0fe78f97be45d48e24b354d1a6aa7f310da3191b
 import './App.css';
 
 // Custom hook removed in favor of framer-motion whileInView
@@ -227,6 +230,7 @@ function App() {
                   />
                   <span style={{ display: 'none' }}>Darling Retail</span>
                 </div>
+<<<<<<< HEAD
               <div className="navbar-center">
                 <Chatbot addToCart={addToCart} openProduct={openProduct} inline />
                 <NavSearchToggle
@@ -237,6 +241,43 @@ function App() {
                   view={view}
                   setView={setView}
                 />
+=======
+              <div className="search-bar">
+                <input 
+                  type="text" 
+                  placeholder="Search for products, brands and more" 
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    if (view === 'search') setView('home'); // Go back to home if typing while on search page
+                  }}
+                  onKeyDown={(e) => { if (e.key === 'Enter') handleSearch(); }}
+                />
+                <button className="search-btn" onClick={() => handleSearch()}>🔍</button>
+                
+                <AnimatePresence>
+                  {suggestions.length > 0 && (
+                    <motion.div 
+                      className="search-dropdown"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      {suggestions.map((item, idx) => (
+                        <div 
+                          key={idx} 
+                          className="search-suggestion"
+                          onClick={() => handleSearch(item.name)}
+                        >
+                          <img src={item.img} alt="" />
+                          <span>{item.name}</span>
+                        </div>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+>>>>>>> 0fe78f97be45d48e24b354d1a6aa7f310da3191b
               </div>
             <div className="nav-actions">
               <button className="nav-action-btn" onClick={() => { navigateTo('trackOrder'); }}>
@@ -975,7 +1016,11 @@ function App() {
       </main>
       ) : null}
 
+<<<<<<< HEAD
 
+=======
+      <Chatbot addToCart={addToCart} openProduct={openProduct} />
+>>>>>>> 0fe78f97be45d48e24b354d1a6aa7f310da3191b
 
       {/* Footer */}
       <footer className="footer">

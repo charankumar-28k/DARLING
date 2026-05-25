@@ -52,7 +52,11 @@ function RobotLogo({ size = 44, animate = false }) {
   );
 }
 
+<<<<<<< HEAD
 export default function Chatbot({ addToCart, openProduct, inline = false }) {
+=======
+export default function Chatbot({ addToCart, openProduct }) {
+>>>>>>> 0fe78f97be45d48e24b354d1a6aa7f310da3191b
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [step, setStep] = useState(STEPS.GREETING);
@@ -212,6 +216,7 @@ export default function Chatbot({ addToCart, openProduct, inline = false }) {
 
   const showInput = [STEPS.FREE, STEPS.PREFERENCE, STEPS.RESULTS].includes(step);
 
+<<<<<<< HEAD
   if (inline) {
     return (
       <div className="navbar-chatbot">
@@ -293,6 +298,8 @@ export default function Chatbot({ addToCart, openProduct, inline = false }) {
     );
   }
 
+=======
+>>>>>>> 0fe78f97be45d48e24b354d1a6aa7f310da3191b
   return (
     <>
       {/* FAB */}

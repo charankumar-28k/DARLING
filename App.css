@@ -24,6 +24,7 @@
   gap: 0.5rem;
 }
 
+<<<<<<< HEAD
 .navbar-center {
   display: flex;
   align-items: center;
@@ -123,6 +124,8 @@
   color: var(--text-primary);
 }
 
+=======
+>>>>>>> 0fe78f97be45d48e24b354d1a6aa7f310da3191b
 .search-bar {
   flex: 1;
   max-width: 500px;
